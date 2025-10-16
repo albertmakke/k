@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Käibemaksu kalku</title>
 <script>
-  function arvutus (){ 
-let hind =document.getElementById("hind").value;
-     let kmaksp =document.getElementById("maks").value / 100;
-     let kmaksusuurus = hind * kmaksp;
-     let tootehind = hind + kmaksusuurus;
-     document.getElementById("kmaksuurus").innerHTML = kmaksusuurus;
-     document.getElementById("tootehind").innerHTML = tootehind
-    }
+  function arvutus() {
+    let hind = parseFloat(document.getElementById("hind").value) || 0;
+    let kmaksp = parseFloat(document.getElementById("maks").value) / 100;
+    let kmaksusuurus = hind * kmaksp;
+    let tootehind = hind + kmaksusuurus;
+    document.getElementById("kmaksuurus").innerHTML =
+      "Käibemaks: " + kmaksusuurus.toFixed(2) + " €";
+    document.getElementById("tootehind").innerHTML =
+      "Kokku hind: " + tootehind.toFixed(2) + " €";
+  }
 </script>
 
 </head>
